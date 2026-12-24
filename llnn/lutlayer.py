@@ -64,7 +64,8 @@ class LUTLayer(torch.nn.Module):
         self.lut_size = lut_size
         self.w = torch.nn.Parameter(torch.randn(n_luts, 2 ** lut_size, device=device))
         self.w_comp = torch.nn.Parameter(torch.randn(n_luts, 2 ** lut_size, device=device))
-        self.indices = self.get_connections(input_dim, lut_size, n_luts, connections, device)
+        indices = self.get_connections(input_dim, lut_size, n_luts, connections, device)
+        self.register_buffer('indices', indices)
 
     def forward(self, x):
         inputs = [x[..., idx] for idx in self.indices]
